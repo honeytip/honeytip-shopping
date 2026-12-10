@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>허니팁 쇼핑 — 직접 써보고 고른 것들</title>
+<meta name="description" content="허니팁 영상에서 본 제품, 여기서 한 번에 확인하세요. 직접 써보고 고른 것들만 모았어요.">
+<style>
+  :root{
+    --navy:#0A1633;
+    --yellow:#FFD400;
+    --ink:#111111;
+    --muted:#6B7280;
+    --line:#E8E8E8;
+    --card-bg:#F5F6F8;
+    --hero-bg:#FAF7F0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);background:#FFFFFF;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+
+  /* 상단 네비 */
+  .topbar{
+    position:sticky;top:0;z-index:20;background:#fff;
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-in{
+    max-width:1080px;margin:0 auto;padding:12px 20px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .brand img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+  .brand em{font-style:normal;color:var(--navy)}
+  .brand em b{color:#E9A800}
+  .topbar a.blog{font-size:14px;font-weight:700;color:var(--muted)}
+  .topbar a.blog:hover{color:var(--ink)}
+
+  /* 대가성 고지 */
+  .notice{
+    background:#FFF7CC;color:#5B4A00;
+    font-size:13px;text-align:center;padding:9px 16px;line-height:1.45;
+    word-break:keep-all;
+  }
+
+  /* 히어로 — ALPINE식 대표 상품 */
+  .hero{background:var(--hero-bg)}
+  .hero-in{
+    max-width:1080px;margin:0 auto;padding:44px 20px 40px;
+    display:flex;gap:36px;align-items:center;
+  }
+  .hero-text{flex:1 1 0;min-width:0}
+  .hero-label{
+    font-size:13px;font-weight:800;letter-spacing:.14em;color:#8A6D00;
+    margin-bottom:12px;
+  }
+  .hero h1{
+    font-size:32px;line-height:1.25;font-weight:800;letter-spacing:-.02em;
+    margin-bottom:14px;word-break:keep-all;
+  }
+  .hero h1 mark{background:linear-gradient(transparent 62%,var(--yellow) 62%);color:inherit;padding:0 2px}
+  .hero p.sub{font-size:15px;color:var(--muted);margin-bottom:22px;word-break:keep-all}
+  .hero-product{
+    display:flex;align-items:center;gap:12px;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;margin-bottom:18px;
+  }
+  .hero-product img{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+  .hero-product .hp-name{font-weight:800;font-size:15px}
+  .hero-product .hp-hook{font-size:13px;color:var(--muted)}
+  .btn{
+    display:inline-block;background:var(--yellow);color:#111;
+    font-weight:800;font-size:16px;text-align:center;
+    padding:13px 26px;border-radius:10px;border:none;cursor:pointer;
+  }
+  .btn:hover{background:#F5C400}
+  .btn-outline{
+    background:#fff;border:2px solid #111;color:#111;
+  }
+  .hero-img{flex:0 0 340px}
+  .hero-img img{width:100%;aspect-ratio:9/8;object-fit:cover;border-radius:18px}
+
+  /* 카테고리 필터 */
+  .filters{
+    max-width:1080px;margin:0 auto;padding:22px 20px 6px;
+    display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  }
+  .filters::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;font-size:14px;font-weight:700;
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:#333;cursor:pointer;white-space:nowrap;
+  }
+  .chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .count{max-width:1080px;margin:0 auto;padding:10px 20px 0;font-size:13px;color:var(--muted)}
+
+  /* 제품 그리드 */
+  .grid{
+    max-width:1080px;margin:0 auto;padding:14px 20px 48px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .card .photo{background:var(--card-bg);aspect-ratio:1/1;overflow:hidden}
+  .card .photo img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .cat{font-size:12px;font-weight:700;color:#8A6D00;letter-spacing:.02em}
+  .card h2{font-size:16px;font-weight:800;line-height:1.35;letter-spacing:-.01em}
+  .card .hook{
+    font-size:14px;color:var(--muted);line-height:1.5;word-break:keep-all;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    flex:1;
+  }
+  .card .buy{
+    margin-top:10px;display:block;background:var(--yellow);color:#111;
+    font-weight:800;font-size:15px;text-align:center;
+    padding:12px;border-radius:10px;
+  }
+  .card .buy:hover{background:#F5C400}
+  .card .pending-note{font-size:12px;color:var(--muted);text-align:center;margin-top:6px}
+  .card.hidden{display:none}
+  .empty{
+    display:none;max-width:1080px;margin:0 auto;padding:40px 20px 60px;
+    text-align:center;color:var(--muted);font-size:15px;
+  }
+
+  /* 하단 */
+  footer{background:var(--navy);color:#C7CDDB;padding:36px 20px 44px}
+  footer .foot-in{max-width:1080px;margin:0 auto}
+  footer .f-brand{color:#fff;font-weight:800;font-size:18px;margin-bottom:10px}
+  footer p{font-size:13px;line-height:1.7}
+  footer a{color:var(--yellow);font-weight:700}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+    .hero-in{flex-direction:column;align-items:stretch;padding:32px 20px}
+    .hero-img{flex:none}
+    .hero-img img{aspect-ratio:16/10}
+    .hero h1{font-size:26px}
+  }
+  @media (max-width:400px){
+    .grid{gap:10px}
+    .card .body{padding:12px}
+    .card h2{font-size:14px}
+    .card .hook{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">
+      <img src="images/logo.jpg" alt="허니팁">
+      <em>허니팁 <b>쇼핑</b></em>
+    </a>
+    <a class="blog" href="https://m.blog.naver.com/ckdwls321321" target="_blank" rel="noopener">블로그 &rsaquo;</a>
+  </div>
+</header>
+
+<div class="notice">이 페이지의 링크로 구매하시면 허니팁은 네이버 쇼핑커넥트 수수료를 받습니다.</div>
+
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <div class="hero-label">HONEYTIP SHOP</div>
+      <h1>직접 써보고<br><mark>고른 것들만</mark> 모았어요</h1>
+      <p class="sub">영상에서 본 제품, 여기서 한 번에 확인하세요.<br>가격은 상품 페이지에서 실시간으로 확인해요.</p>
+      <div class="hero-product">
+        <img src="images/dryer.jpg" alt="휴대용 미니 건조기">
+        <div>
+          <div class="hp-name">휴대용 미니 건조기</div>
+          <div class="hp-hook">“출장 갈 때 저는 이거 챙겨요.”</div>
+        </div>
+      </div>
+      <a class="btn" href="#product-dryer">구매하기</a>
+    </div>
+    <div class="hero-img">
+      <img src="images/hero-dryer.jpg" alt="휴대용 미니 건조기 — 옷걸이 봉에 걸어 따뜻한 바람으로 말리는 휴대용 건조기">
+    </div>
+  </div>
+</section>
+
+<nav class="filters" id="filters" aria-label="카테고리">
+  <button class="chip active" data-cat="all">전체</button>
+  <button class="chip" data-cat="bed">침구·수면</button>
+  <button class="chip" data-cat="bath">욕실·냄새</button>
+  <button class="chip" data-cat="kitchen">주방</button>
+  <button class="chip" data-cat="travel">여행·출장</button>
+  <button class="chip" data-cat="shoes">신발</button>
+  <button class="chip" data-cat="winter">겨울·결로</button>
+</nav>
+<div class="count" id="count">전체 12개</div>
+
+<main class="grid" id="grid">
+
+  <article class="card" data-cat="bed" id="product-facetowel">
+    <div class="photo"><img src="images/facetowel.jpg" alt="크리스마 일회용 페이스타올" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">침구·수면</div>
+      <h2>크리스마 일회용 페이스타올</h2>
+      <p class="hook">“피부과 다녀도 트러블이 안 잡힌다면, 범인은 이거일 수 있어요.”</p>
+      <a class="buy" href="https://naver.me/xVRNqWyH" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="bath" id="product-deodorizer">
+    <div class="photo"><img src="images/deodorizer.jpg" alt="김민재편백 고체 탈취제" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">욕실·냄새</div>
+      <h2>김민재편백 고체 탈취제</h2>
+      <p class="hook">“디퓨저, 저는 전부 버렸어요.”</p>
+      <a class="buy" href="https://naver.me/FpwqyFjs" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="travel" id="product-dryer">
+    <div class="photo"><img src="images/dryer.jpg" alt="휴대용 미니 건조기" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">여행·출장</div>
+      <h2>휴대용 미니 건조기</h2>
+      <p class="hook">“출장 갈 때 저는 이거 챙겨요.”</p>
+      <a class="buy" href="https://naver.me/5nhUU5ks" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="shoes" id="product-slippers">
+    <div class="photo"><img src="images/slippers.jpg" alt="스토리빙 지압슬리퍼" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">신발</div>
+      <h2>스토리빙 지압슬리퍼</h2>
+      <p class="hook">“오후만 되면 다리가 코끼리처럼 붓는 분들, 이거 보세요.”</p>
+      <a class="buy" href="https://naver.me/xbKe1ftm" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="bed" id="product-bedcleaner">
+    <div class="photo"><img src="images/bedcleaner.jpg" alt="아토케어 듀얼스톰 침구청소기" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">침구·수면</div>
+      <h2>아토케어 듀얼스톰 침구청소기</h2>
+      <p class="hook">“매일 밤 얼굴 묻고 자는 이불, 마지막으로 언제 빠셨어요?”</p>
+      <a class="buy" href="https://naver.me/xSBXKbIq" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="kitchen" id="product-foodwaste">
+    <div class="photo"><img src="images/foodwaste.jpg" alt="미닉스 음식물 처리기 더플렌더 PRO 2L" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">주방</div>
+      <h2>미닉스 음식물 처리기 더플렌더 PRO 2L</h2>
+      <p class="hook">“여름에 음식물 쓰레기 때문에 날파리 꼬여본 적 있으세요?”</p>
+      <a class="buy" href="https://naver.me/5DZTVo99" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="shoes" id="product-shoedryer">
+    <div class="photo"><img src="images/shoedryer.jpg" alt="보아르 슈즈쏙 신발 건조기" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">신발</div>
+      <h2>보아르 슈즈쏙 신발 건조기</h2>
+      <p class="hook">“겨울인데 왜 발에 땀이 더 날까요?”</p>
+      <a class="buy" href="https://naver.me/5FDVWMsj" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="winter" id="product-bubble">
+    <div class="photo"><img src="images/bubble.jpg" alt="썬나노 뽁뽁이" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">겨울·결로</div>
+      <h2>썬나노 뽁뽁이</h2>
+      <p class="hook">“물 뿌리고 붙이기만 하면 돼요.”</p>
+      <a class="buy" href="https://naver.me/xRgyK61A" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="winter" id="product-draftstopper">
+    <div class="photo"><img src="images/draftstopper.jpg" alt="에코와이드 끼우는 문풍지" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">겨울·결로</div>
+      <h2>에코와이드 끼우는 문풍지</h2>
+      <p class="hook">“창틀 틈새, 끼우기만 하면 돼요.”</p>
+      <a class="buy" href="https://naver.me/FHOfHcbz" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="winter" id="product-mold">
+    <div class="photo"><img src="images/mold.jpg" alt="스웰데이 곰팡이 제거제 젤" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">겨울·결로</div>
+      <h2>스웰데이 곰팡이 제거제 젤</h2>
+      <p class="hook">“이미 생긴 곰팡이는 젤로 지우고 시작해요.”</p>
+      <a class="buy" href="https://naver.me/FIcu4S3o" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="winter" id="product-tape">
+    <div class="photo"><img src="images/tape.jpg" alt="스코라 물흡수 테이프" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">겨울·결로</div>
+      <h2>스코라 물흡수 테이프</h2>
+      <p class="hook">“창틀에 물이 뚝뚝 떨어진다면, 테이프 붙이고 끝.”</p>
+      <a class="buy" href="https://naver.me/xKyAiNGn" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+  <article class="card" data-cat="winter" id="product-pad">
+    <div class="photo"><img src="images/pad.jpg" alt="카미노스튜디오 창틀 결로 흡수 패드" loading="lazy"></div>
+    <div class="body">
+      <div class="cat">겨울·결로</div>
+      <h2>카미노스튜디오 창틀 결로 흡수 패드</h2>
+      <p class="hook">“패드 깔아두면 물 고이는 창틀도 깔끔하게.”</p>
+      <a class="buy" href="https://naver.me/Ix09MEgz" target="_blank" rel="noopener">구매하기</a>
+    </div>
+  </article>
+
+</main>
+
+<div class="empty" id="empty">이 카테고리에는 아직 제품이 없어요.</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="f-brand">허니팁 쇼핑</div>
+    <p>이 페이지의 링크로 구매하시면 허니팁은 네이버 쇼핑커넥트 수수료를 받습니다.<br>
+    가격은 자주 바뀌어서 페이지에 적지 않아요. 상품 페이지에서 실시간 가격을 확인하세요.<br>
+    더 많은 꿀팁은 <a href="https://m.blog.naver.com/ckdwls321321" target="_blank" rel="noopener">허니팁 블로그</a>에서 만나요.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('#filters .chip');
+  var cards = document.querySelectorAll('#grid .card');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var names = {all:'전체', bed:'침구·수면', bath:'욕실·냄새', kitchen:'주방', travel:'여행·출장', shoes:'신발', winter:'겨울·결로'};
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var cat = chip.getAttribute('data-cat');
+      var shown = 0;
+      cards.forEach(function(card){
+        var ok = (cat === 'all' || card.getAttribute('data-cat') === cat);
+        card.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+      empty.style.display = shown === 0 ? 'block' : 'none';
+      count.textContent = (cat === 'all' ? '전체' : names[cat]) + ' ' + shown + '개';
+    });
+  });
+
+  // 링크 준비 중 버튼은 이동하지 않음
+  document.querySelectorAll('[data-pending]').forEach(function(a){
+    a.addEventListener('click', function(e){ e.preventDefault(); });
+  });
+})();
+</script>
+
+</body>
+</html>
